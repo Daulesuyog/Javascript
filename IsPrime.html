@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prime Number </title>
+</head>
+<body>
+    <script>
+        var a = prompt("Enter Your Number");
+        var b;
+        var flag = 0;
+        for(i=1;i<a;i++)
+        {
+            b = a%i;
+            if(b == 0)
+            {
+                flag = 1;
+                break;
+            }
+        }
+if(flag==1)
+alert(a,"Number is prime");
+else
+alert(a,"Number is not prime");
+</script>
+</body>
+</html>
+
+ 

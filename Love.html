@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LOve Calculator</title>
+    <script>
+        function love(){
+            var name1 = document.getElementById("demo2").value;
+            var name2 = document.getElementById("demo1").value;
+
+             var lovescore = Math.floor(Math.random() * 100) + 1;
+
+             var msg = " ";
+
+             if(lovescore > 80){
+                msg = "💖 You are made for each other! A perfect match!";
+             }
+             else if (lovescore > 60){
+              "😍 Strong bond! You both really like each other.";  
+             }
+             else if(lovescore > 40){
+                msg =  "🙂 There is a chance… keep trying!";
+             }
+             else if(lovescore > 20){
+                msg = "😕 It’s complicated. Maybe friendship is better?";
+             }
+             else{
+                msg = "💔 Ouch! Love is hard. Don’t give up!";
+             }
+            document.getElementsByClassName("demo")[0].innerHTML = name1 + " ❤️ " + name2 + "<br>Your Love Score: " + lovescore + "%<br>" + msg;
+
+        }
+    </script>
+</head>
+<body>
+    <h1>The Love Is Life</h1>
+    <p class="demo"> So what %tage your lover loves you so for :</p>
+    <label for="Men">Men:</label>
+    <input type="text" name="men" id="demo2" palaceholder="Enter Your Name">
+     <label for="Men">Women:</label>
+    <input type="text" name="women" id="demo1" palaceholder="Enter Your Lover Name">
+    <button onclick="love()">Calculate Love %tage</button>
+</body>
+</html>

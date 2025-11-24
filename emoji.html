@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emoji Guess Game</title>
+</head>
+<body>
+
+<div class="container">
+    <h1>Emoji Guess Game</h1>
+
+    <div id="description"></div>
+    <input type="text" id="guess-input" placeholder="Enter your guess" />
+    <button id="submit-btn">Submit</button>
+
+    <div id="result"></div>
+    <div id="score">Score: 0</div>
+
+    <button class="button" id="restart-btn" style="display: none;">Restart</button>
+</div>
+
+<script>
+    const emojis = [
+        { description: "Smile", emoji: "😊" },
+        { description: "Happy", emoji: "😁" },
+        { description: "Sad", emoji: "😢" },
+        { description: "Angry", emoji: "😡" }
+    ];
+
+    let currentEmojiIndex = 0;
+    let score = 0;
+
+    const guessInput = document.getElementById("guess-input");
+    const resultEl = document.getElementById("result");
+    const scoreEl = document.getElementById("score");
+    const restartBtn = document.getElementById("restart-btn");
+
+    function displayEmoji() {
+        const descriptionEl = document.getElementById("description");
+        descriptionEl.textContent = emojis[currentEmojiIndex].emoji;
+    }
+
+    function checkGuess() {
+        const userGuess = guessInput.value.trim().toLowerCase();
+        const correctAnswer = emojis[currentEmojiIndex].description.toLowerCase();
+
+        if (userGuess === correctAnswer) {
+            resultEl.textContent = "Correct! 🎉";
+            score++;
+            scoreEl.textContent = "Score: " + score;
+        } else {
+            resultEl.textContent = "Wrong! Correct answer: " + emojis[currentEmojiIndex].description;
+        }
+
+        guessInput.value = "";  // clear input
+        currentEmojiIndex++;
+
+        if (currentEmojiIndex < emojis.length) {
+            displayEmoji();
+        } else {
+            endGame();
+        }
+    }
+
+    function endGame() {
+        document.getElementById("description").textContent = "Game Over!";
+        document.getElementById("submit-btn").disabled = true;
+        restartBtn.style.display = "block";
+    }
+
+    restartBtn.addEventListener("click", () => {
+        currentEmojiIndex = 0;
+        score = 0;
+        scoreEl.textContent = "Score: 0";
+        resultEl.textContent = "";
+        guessInput.value = "";
+        document.getElementById("submit-btn").disabled = false;
+        restartBtn.style.display = "none";
+        displayEmoji();
+    });
+
+    document.getElementById("submit-btn").addEventListener("click", checkGuess);
+
+    // start the game
+    displayEmoji();
+
+</script>
+
+</body>
+</html>

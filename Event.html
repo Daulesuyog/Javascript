@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta-name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <input type="text" id="myinput">
+    <h1>hello</h1>
+    <button id="mybutton">Click</button>
+    <p class="mypara">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Dolores, possimus!</p>
+
+    <script>
+        var element = document.getElementById("mybutton");
+
+        element.addEventListener("click", function() {
+            alert("Button was clicked!");
+        });
+
+        var input = document.getElementById("myinput");
+
+        input.addEventListener("keydown", function(event) {
+            console.log("Key pressed: " + event.key);
+            alert("You pressed: " + event.key);
+        });
+
+        element.addEventListener("click", () =>{
+            document.querySelector("h1").remove();
+
+        })
+
+        var para = document.querySelector(".mypara");
+        para.addEventListener("mousedown", () => {
+            para.style.color = "red";
+        });
+    </script>
+
+</body>
+</html>
+
+
+
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+   <img src="./bhaiyya.jpg" id="myimage" alt="Bhaiyya"> -->
+     <!-- <input type="text" name="" id="myinput">
+    <button id="mybutton">Click</button>
+
+
+    <script>
+        var element = document.getElementById("mybutton");
+        element.addEventListener("click", function(){
+            alert("Button was clicked!");
+            var img = document.getElementById("myimage");
+            img.addEventListener("mouseover", function(){
+                img.src = "./Suyog.jpg";
+            });
+        });
+
+        var input = document.getElementById("myinput");
+        input.addEventListener("keydown", function(event){
+            console.log("Key pressed: " + event.key);
+        });
+    </script>
+</body> -->
+<!-- </html> --> 
